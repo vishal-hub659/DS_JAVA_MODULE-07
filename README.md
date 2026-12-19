@@ -110,7 +110,7 @@ Thus, the C program to perfom right rotation on linked list is implemented succe
 
 
 # Ex7 Removal of Nodes with a Specific Value from a Linked List
-## 22/10/2026
+## 19/12/2026
 ## AIM:
 To write a java  program that removes all nodes from a linked list whose value matches a given integer (val) and returns the new head of the modified linked list.
 
@@ -131,8 +131,8 @@ To write a java  program that removes all nodes from a linked list whose value m
 ```java
 /*
 program that removes all nodes from a linked list whose value matches a given integer (val) and returns the new head of the modified linked list.
-Developed by: Naveen Jaisanker
-RegisterNumber: 212224110039
+Developed by: Vishal S
+RegisterNumber: 212224040365
 
 
 */
@@ -211,7 +211,7 @@ The java program successfully removes all nodes with the specified value (val) f
 
 
 # Ex8 Detection of Cycle and Finding the Starting Node in a Linked List
-## 23/10/2026
+## 19/12/2026
 ## AIM:
 To write a program that detects a cycle in a linked list and returns the node where the cycle begins.
 If there is no cycle, the program should return null without modifying the linked list.
@@ -232,8 +232,8 @@ If there is no cycle, the program should return null without modifying the linke
  /*
 program that detects a cycle in a linked list and returns the node where the cycle begins.
 If there is no cycle, the program should return null without modifying the linked list.
-Developed by: Naveen Jaisanker
-RegisterNumber: 212224110039
+Developed by: Vishal S
+RegisterNumber: 212224040365
 
 */
 class DetectCycle 
@@ -308,7 +308,7 @@ If a cycle is present, it correctly identifies and returns the node where the cy
 
 
 # Ex9 Finding the Longest Length of Nested Set in a Permutation Array
-## 24/10/2026
+## 19/12/2026
 ## AIM:
 To write a program that finds the length of the longest set s[k] defined as s[k] = { nums[k], nums[nums[k]], nums[nums[nums[k]]], … },where the iteration stops before a duplicate element occurs.
 
@@ -328,8 +328,8 @@ The task is to return the maximum size among all such sets.
 ```java
 /*
 program that removes all nodes from a linked list whose value matches a given integer (val) and returns the new head of the modified linked list.
-Developed by: Naveen Jaisanker
-RegisterNumber: 212224110039
+Developed by: Vishal S
+RegisterNumber: 212224040365
 
 */
 import java.util.Scanner;
@@ -395,7 +395,7 @@ The program successfully computes the longest length of the nested set s[k] for 
 
 
 # Flattening a Nested List Using an Iterator
-## 26/10/2026
+## 19/12/2026
 ## AIM:
 To design and implement a class NestedIterator that flattens a nested list of integers such that all integers can be accessed sequentially using an iterator interface (next() and hasNext()).
 ## Algorithm
@@ -416,8 +416,8 @@ To design and implement a class NestedIterator that flattens a nested list of in
 ```java
 /*
 Program to find Flattening a Nested List Using an Iterator
-Developed by: Naveen Jaisanker
-RegisterNumber: 212224110039
+Developed by: Vishal S
+RegisterNumber: 212224040365
 */
 
 import java.util.*;
