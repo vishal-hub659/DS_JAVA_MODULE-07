@@ -1,326 +1,512 @@
-# EX 1 You’re creating a health monitoring device which stores several sensor readings in an array. To determine the minimum value (e.g., lowest heartbeat), implement a recursive method.
-## Name : Vishal S
-## Reg No : 212224040365
-## DATE: 17/12/2026
+# Ex6 Right Rotation LinkedList
+## 19/12/2026
 ## AIM:
-To write a JAVA program To determine the minimum value (e.g., lowest heartbeat), implement a recursive method.
-
+To write a Java  program to:
+Create a singly linked list.
+Rotate the linked list to the right by k positions.
+Display the rotated linked list.
 ## Algorithm
-1. Start
-2.Read the number of elements (e.g., number of heartbeat readings).
-3.Store all readings in an array.
-4.Call a recursive function findMin(arr, index)
-If index == arr.length - 1, return arr[index]
-Else return min(arr[index], findMin(arr, index + 1))
-5.Print the minimum value returned by the recursive function.
-6.End 
+1. Read n values to build the linked list and read k.
+2. Find the length of the list and reach the last node.
+3. Make the list circular by connecting last node to head.
+4. Move length − (k % length) steps to find new tail.
+5. Break the circle and print the list from the new head.
+   
 
 ## Program:
-```
+```java
 /*
-Program To determine the minimum value (e.g., lowest heartbeat), implement a recursive method.
-*/
-import java.util.*;
+Program to  Right Rotation LinkedList
+Developed by: Vishal S
+RegisterNumber: 212224040365
 
-public class Main {
-    static int getMin(int[] arr, int i, int n) {
-        if (i == n - 1) {
-            return arr[i];
+*/
+
+import java.util.Scanner;
+
+class Node {
+    int data;
+    Node next;
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+
+class prog {
+    public static Node rotateRight(Node head, int k) {
+        if (head == null || head.next == null || k == 0)
+            return head;
+
+        Node temp = head;
+        int length = 1;
+        while (temp.next != null) {
+            temp = temp.next;
+            length++;
         }
 
-    
-        int minRest = getMin(arr, i + 1, n);
-       
-        return Math.min(arr[i], minRest);
+        temp.next = head;
+
+        int stepsToNewHead = length - k % length;
+        Node newTail = head;
+        for (int i = 1; i < stepsToNewHead; i++) {
+            newTail = newTail.next;
+        }
+
+        Node newHead = newTail.next;
+
+        newTail.next = null;
+
+        return newHead;
+    }
+
+    public static void printList(Node head) {
+        Node temp = head;
+        while (temp != null) {
+            System.out.print(temp.data + " ");
+            temp = temp.next;
+        }
     }
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+
         int n = sc.nextInt();
-        int[] arr = new int[n];
-        for (int i = 0; i < n; i++) {
-            arr[i] = sc.nextInt();
-        }
-        System.out.println(getMin(arr, 0, n));
-    }
-}
-```
 
-## Output:
-
-<img width="649" height="254" alt="image" src="https://github.com/user-attachments/assets/e2c774aa-cc92-40f6-acb8-778042dd4078" />
-
-
-## Result:
-Thus the JAVA program to find the minimum value (e.g., lowest heartbeat), implement a recursive method has implemented successfully
-
-
-# Ex2 Count how many times a number appears in an array recursively.
-
-## AIM:
-To write a Java program to Count how many times a number appears in an array recursively.
-
-## Algorithm
-1.Start
-2.Read the size of the array and input all elements into the array.
-3.Read the target number whose frequency you want to count.
-4.Call the recursive function countOccurrences(arr, index, target) If index == arr.length, return 0 If arr[index] == target, return 1 + countOccurrences(arr, index + 1, target) Else return countOccurrences(arr, index + 1, target)
-5.Display the returned count as the total number of occurrences. 
-
-## Program:
-```
-/*
-Program Count how many times a number appears in an array recursively.
-*/
-import java.util.Scanner;
-
-public class CountOccurrences {
-
-    // Recursive function to count occurrences of a target number
-    public static int countOccurrences(int[] arr, int n, int target) {
-        //write your code here
-        if (n == 0) {
-            return 0;
-        }
-
-        // Check the last element and add 1 if it matches the target
-        if (arr[n - 1] == target) {
-            return 1 + countOccurrences(arr, n - 1, target);
-        } else {
-            return countOccurrences(arr, n - 1, target);
-        }
-    }
-
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-
-        // Input: Size of array
-        int size = scanner.nextInt();
-
-        if (size <= 0) {
-            System.out.println("Invalid array size. Must be positive.");
+        if (n <= 0) {
+            sc.close();
             return;
         }
 
-        // Input: Array elements
-        int[] arr = new int[size];
-        for (int i = 0; i < size; i++) {
-            arr[i] = scanner.nextInt();
+        Node head = new Node(sc.nextInt());
+        Node tail = head;
+        for (int i = 1; i < n; i++) {
+            tail.next = new Node(sc.nextInt());
+            tail = tail.next;
         }
 
-        // Input: Target number to count
-        int target = scanner.nextInt();
+        int k = sc.nextInt();
 
-        // Compute and display result
-        int count = countOccurrences(arr, size, target);
-        System.out.println("The number " + target + " appears " + count + " time(s) in the array.");
+        head = rotateRight(head, k);
 
-        scanner.close();
-    }
-}
-```
+        System.out.print("LinkedList: ");
+        printList(head);
 
-## Output:
-
-<img width="1027" height="611" alt="image" src="https://github.com/user-attachments/assets/8b339a84-624e-4b20-93c5-7304d201510d" />
-
-
-## Result:
-Thus, the Java program to Count how many times a number appears in an array recursively is implemented successfully.
-
-
-# EX3 Write a program to count the number of digits in an integer.
-
-## AIM:
-To write a C program to implement Tower of Hanoi
-
-## Algorithm
-1. Start the program.
-2. Read an integer from the user.
-3. Define a recursive function countDigits() that counts digits by dividing the number by 10 each time.
-4. Base condition: if the number is 0, return 0.
-5. Recursive step: return 1 + countDigits(number / 10).
-6. Display the total count of digits.
-7. Stop the program.
-
-## Program:
-```
-/*
-Program to to count the number of digits in an integer
-*/
-import java.util.Scanner;
-
-public class CountDigitsRecursive {
-    static int countDigits(int n) {
-        if (n == 0)
-            return 0;
-        return 1 + countDigits(n / 10);
-    }
-
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Enter an integer: ");
-        int n = sc.nextInt();
-        if (n == 0)
-            System.out.println("Number of digits: 1");
-        else
-            System.out.println("Number of digits: " + countDigits(Math.abs(n)));
         sc.close();
     }
 }
+ 
+
 ```
 
 ## Output:
 
-<img width="341" height="158" alt="image" src="https://github.com/user-attachments/assets/7937432d-e34f-46f6-bfde-6840e7fe8c8f" />
+<img width="882" height="256" alt="image" src="https://github.com/user-attachments/assets/6cc3aaf3-9af8-4331-a8fb-dc3d80997ee9" />
 
 
 ## Result:
-Thus, the Java program to to count the number of digits in an integer is implemented successfully.
+Thus, the C program to perfom right rotation on linked list is implemented successfully.
 
-# Ex4 You are given a Java program that performs matrix addition. If Matrix A has all odd numbers and Matrix B has all even numbers of the same dimension, what will be the nature (even/odd/mixed) of the resulting matrix?
 
+
+# Ex7 Removal of Nodes with a Specific Value from a Linked List
+## 22/10/2026
 ## AIM:
-To write a java function to evaluate weather the given Matrix A has all odd numbers and Matrix B has all even numbers of the same dimension and find the nature of resultant matrrix.
+To write a java  program that removes all nodes from a linked list whose value matches a given integer (val) and returns the new head of the modified linked list.
 
 ## Algorithm
-1. Start the program.
-2. Read the dimensions of both matrices (rows and columns).
-3. Check whether Matrix A and Matrix B have the same dimensions.
-4. If not, display “Matrices are not of same dimension” and stop.
-5. Read Matrix A and check each element:
-6. If every element is odd, continue.
-7. If any element is even, mark A as invalid and stop further checking.
-8. If both matrices are valid, compute the resultant matrix (e.g., A + B or any operation specified).
-9. Determine the nature of the resultant matrix:
-10. If all elements are odd, print “Resultant matrix is an Odd Matrix”.
-11. If all elements are even, print “Resultant matrix is an Even Matrix”.
-12. Display the Resultant Matrix.
-13. Stop the program.   
+
+1.Move head forward until it reaches a node whose value is not equal to val. 
+
+2.If the list becomes empty, return null. 
+
+3.Start from the new head and traverse the list using a pointer (current).
+
+4.If current.next contains val, skip that node 
+
+5.Otherwise, move to the next node. Continue until the end, then return the modified head.
+
 
 ## Program:
-```
+```java
 /*
-Program to ind the nature of resultant matrrix.
+program that removes all nodes from a linked list whose value matches a given integer (val) and returns the new head of the modified linked list.
+Developed by: Naveen Jaisanker
+RegisterNumber: 212224110039
+
+
 */
-import java.util.Scanner;
+class RemoveNodes {
+    static class Node {
+        int data;
+        Node next;
 
-public class MatrixAddition {
+        Node(int data) {
+            this.data = data;
+            this.next = null;
+        }
+    }
+
+    static Node removeElements(Node head, int val) {
+        
+        while (head != null && head.data == val) {
+            head = head.next;
+        }
+
+        if (head == null) return null;
+
+        Node current = head;
+        while (current.next != null) {
+            if (current.next.data == val) {
+                current.next = current.next.next; // Skip node
+            } else {
+                current = current.next; // Move ahead
+            }
+        }
+
+        return head; // Return new head
+    }
+
+    static void display(Node head) {
+        Node temp = head;
+        while (temp != null) {
+            System.out.print(temp.data + " ");
+            temp = temp.next;
+        }
+        System.out.println();
+    }
+
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
 
-        int rows = sc.nextInt();
-        int cols = sc.nextInt();
+        Node head = new Node(1);
+        head.next = new Node(2);
+        head.next.next = new Node(6);
+        head.next.next.next = new Node(3);
+        head.next.next.next.next = new Node(6);
+        head.next.next.next.next.next = new Node(4);
 
-        int[][] A = new int[rows][cols];
-        int[][] B = new int[rows][cols];
-        int[][] result = new int[rows][cols];
+        System.out.println("Original Linked List:");
+        display(head);
 
-        for (int i = 0; i < rows; i++) {
-            for (int j = 0; j < cols; j++) {
-                A[i][j] = sc.nextInt();
-            }
-        }
-        for (int i = 0; i < rows; i++) {
-            for (int j = 0; j < cols; j++) {
-                B[i][j] = sc.nextInt();
-            }
-        }
-        for (int i = 0; i < rows; i++) {
-            for (int j = 0; j < cols; j++) {
-                result[i][j] = A[i][j] + B[i][j];
-            }
-        }
-        for (int i = 0; i < rows; i++) {
-            for (int j = 0; j < cols; j++) {
-                System.out.print(result[i][j] + " ");
-            }
-            System.out.println();
-        }
+        int val = 6;
 
-       
+        head = removeElements(head, val);
+
+        System.out.println("Linked List after removing value " + val + ":");
+        display(head);
     }
 }
+ 
+
 ```
 
 ## Output:
 
-<img width="422" height="624" alt="image" src="https://github.com/user-attachments/assets/34782319-f865-4fe8-a281-f3aed6852160" />
+<img width="577" height="178" alt="514427177-3fc5c634-4b7f-4c1f-a939-42d281793676" src="https://github.com/user-attachments/assets/8b491571-ae80-4bdb-9d3d-3aa8c413a212" />
+
+
 
 ## Result:
-Thus, the java program to evaluate weather the given Matrix A has all odd numbers and Matrix B has all even numbers of the same dimension and find the nature of resultant matrrix is implemented successfully.
+The java program successfully removes all nodes with the specified value (val) from the linked list and returns the new head.
 
 
-# Ex5 Count Inversions in an Array
-
+# Ex8 Detection of Cycle and Finding the Starting Node in a Linked List
+## 23/10/2026
 ## AIM:
-To write a Java program  to Count the number of inversions in an array where inversion is defined as: arr[i] > arr[j] and i < j
-
+To write a program that detects a cycle in a linked list and returns the node where the cycle begins.
+If there is no cycle, the program should return null without modifying the linked list.
 ## Algorithm
+1.Start slow = head and fast = head.
 
-1. Start the program.
-2. Declare an integer array arr of size n.
-3. Read the value of n (number of elements).
-4. Read n elements and store them in the array arr.
-5. Initialize a variable count to 0 to store the number of inversions.
-6. Use two nested loops:
-7. Outer loop variable i from 0 to n - 1
-8. Inner loop variable j from i + 1 to n - 1
-9. For each pair (i, j), if arr[i] > arr[j] and i < j, increment count by 1.
-10. After all comparisons, print the value of count as the total number of inversions in the array.
-11. Stop the program.
-    
+2.Move slow by 1 step and fast by 2 steps until they meet or fast becomes null.
+
+3.If fast becomes null, return null (no cycle).
+
+4.Move slow to head, keep fast at meeting point.
+
+5.Move both one step at a time until they meet — this node is the cycle start.
+
+
 ## Program:
-```
-/*
-Program toto Count the number of inversions in an array where inversion is defined as: arr[i] > arr[j] and i < j
-*/
-import java.util.Scanner;
+```java
+ /*
+program that detects a cycle in a linked list and returns the node where the cycle begins.
+If there is no cycle, the program should return null without modifying the linked list.
+Developed by: Naveen Jaisanker
+RegisterNumber: 212224110039
 
-public class CountInversions
-{
-    public static int countInversions(int[] arr)
-{
-        int n = arr.length;
-        int count = 0;
-        for (int i = 0; i < n - 1; i++)
-{
-            for (int j = i + 1; j < n; j++)
-{
-                if (arr[i] > arr[j]) {
-                    count++; 
-                }
+*/
+class DetectCycle 
+
+    static class Node {
+        int data;
+        Node next;
+
+        Node(int data) {
+            this.data = data;
+            this.next = null;
+        }
+    }
+
+    static Node detectCycle(Node head) {
+        if (head == null || head.next == null) 
+            return null;
+
+        Node slow = head;
+        Node fast = head;
+
+        while (fast != null && fast.next != null) {
+            slow = slow.next;          
+            fast = fast.next.next;     
+
+            if (slow == fast) {        
+                break;
             }
         }
 
-        return count;
+        if (fast == null || fast.next == null)
+            return null;
+
+        slow = head;
+        while (slow != fast) {
+            slow = slow.next;
+            fast = fast.next;
+        }
+
+        return slow;   
+    }
+
+    public static void main(String[] args) {
+
+        Node head = new Node(1);
+        head.next = new Node(2);
+        head.next.next = new Node(3);
+        head.next.next.next = new Node(4);
+        head.next.next.next.next = new Node(5);
+
+        head.next.next.next.next.next = head.next.next;
+
+        Node cycleStart = detectCycle(head);
+
+        if (cycleStart != null)
+            System.out.println("Cycle starts at node: " + cycleStart.data);
+        else
+            System.out.println("No cycle detected.");
+    }
+}
+  
+
+```
+
+## Output:
+
+<img width="798" height="175" alt="514427923-9d8d99fc-0ab8-4708-8517-3b5c6a2663a6" src="https://github.com/user-attachments/assets/9cf07013-1fb6-4b49-94e4-8696175c6272" />
+
+## Result:
+The program successfully detects whether a cycle exists in the linked list.
+If a cycle is present, it correctly identifies and returns the node where the cycle begins.
+
+
+# Ex9 Finding the Longest Length of Nested Set in a Permutation Array
+## 24/10/2026
+## AIM:
+To write a program that finds the length of the longest set s[k] defined as s[k] = { nums[k], nums[nums[k]], nums[nums[nums[k]]], … },where the iteration stops before a duplicate element occurs.
+
+The task is to return the maximum size among all such sets.
+## Algorithm
+1.Create a visited array to mark elements already used in any set.
+
+2.For each index k, if it is not visited, start building the set S[k].
+
+3.Keep moving to nums[current], marking each element as visited.
+
+4.Count each step until you reach a visited element (duplicate).
+
+5.Update the maximum count found so far and return it.  
+
+## Program:
+```java
+/*
+program that removes all nodes from a linked list whose value matches a given integer (val) and returns the new head of the modified linked list.
+Developed by: Naveen Jaisanker
+RegisterNumber: 212224110039
+
+*/
+import java.util.Scanner;
+
+class LongestSet {
+
+    public static int longestSetLength(int[] nums) {
+        boolean[] visited = new boolean[nums.length];
+        int maxLength = 0;
+
+        for (int i = 0; i < nums.length; i++) {
+            if (!visited[i]) {
+                int count = 0;
+                int current = i;
+
+                while (!visited[current]) {
+                    visited[current] = true;
+                    current = nums[current];
+                    count++;
+                }
+
+                maxLength = Math.max(maxLength, count);
+            }
+        }
+
+        return maxLength;
     }
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        System.out.print("Enter number of elements: ");
+        System.out.print("Enter the array size: ");
         int n = sc.nextInt();
 
-        int[] arr = new int[n];
+        int[] nums = new int[n];
 
+      
         System.out.println("Enter " + n + " elements:");
         for (int i = 0; i < n; i++) {
-            arr[i] = sc.nextInt();
+            nums[i] = sc.nextInt();
         }
 
-        int inversions = countInversions(arr);
-
-        System.out.println("Number of inversions in the array: " + inversions);
+        int result = longestSetLength(nums);
+        System.out.println("Maximum size of S[k] = " + result);
 
         sc.close();
     }
 }
+
+   
+
+
 ```
 
 ## Output:
 
-<img width="406" height="243" alt="image" src="https://github.com/user-attachments/assets/6c314097-77b6-4f0e-a6ac-6e5e1cc689f4" />
+
+<img width="435" height="89" alt="514428739-4eacad87-879a-439c-8de7-a72bb850f9c1" src="https://github.com/user-attachments/assets/37b9b1d0-0088-4984-a29c-6a4b13bee701" />
+
 
 ## Result:
-Thus the Java program to to Count the number of inversions in an array where inversion is defined as: arr[i] > arr[j] and i < jis implemented successfully.
+The program successfully computes the longest length of the nested set s[k] for the given permutation array.
+
+
+# Flattening a Nested List Using an Iterator
+## 26/10/2026
+## AIM:
+To design and implement a class NestedIterator that flattens a nested list of integers such that all integers can be accessed sequentially using an iterator interface (next() and hasNext()).
+## Algorithm
+1.Start the program.
+
+2.Define an interface-like class NestedInteger that can represent either a single integer or a nested list.
+
+3.Use a stack or recursion to flatten all integers from the nested list into a single list.
+
+4.Store the flattened list and maintain an index to track the current element.
+
+5.Implement next() to return the next integer and hasNext() to check if more integers exist.
+
+6.Test the iterator with a sample nested list.
+
+7.Stop the program.
+## Program:
+```java
+/*
+Program to find Flattening a Nested List Using an Iterator
+Developed by: Naveen Jaisanker
+RegisterNumber: 212224110039
+*/
+
+import java.util.*;
+
+interface NestedInteger {
+    boolean isInteger();
+    Integer getInteger();
+    List<NestedInteger> getList();
+}
+
+class NI implements NestedInteger {
+    private Integer value;
+    private List<NestedInteger> list;
+
+    NI(Integer value) {
+        this.value = value;
+        this.list = null;
+    }
+
+    NI(List<NestedInteger> list) {
+        this.list = list;
+        this.value = null;
+    }
+
+    public boolean isInteger() {
+        return value != null;
+    }
+
+    public Integer getInteger() {
+        return value;
+    }
+
+    public List<NestedInteger> getList() {
+        return list;
+    }
+}
+
+class NestedIterator implements Iterator<Integer> {
+    private List<Integer> flattenedList = new ArrayList<>();
+    private int index = 0;
+
+    public NestedIterator(List<NestedInteger> nestedList) {
+        flatten(nestedList);
+    }
+
+    private void flatten(List<NestedInteger> nestedList) {
+        for (NestedInteger ni : nestedList) {
+            if (ni.isInteger()) {
+                flattenedList.add(ni.getInteger());
+            } else {
+                flatten(ni.getList());
+            }
+        }
+    }
+
+    public Integer next() {
+        return flattenedList.get(index++);
+    }
+
+    public boolean hasNext() {
+        return index < flattenedList.size();
+    }
+}
+
+public class FlattenNestedList {
+    public static void main(String[] args) {
+        List<NestedInteger> nestedList = new ArrayList<>();
+        nestedList.add(new NI(1));
+        List<NestedInteger> innerList = new ArrayList<>();
+        innerList.add(new NI(2));
+        innerList.add(new NI(3));
+        nestedList.add(new NI(innerList));
+        nestedList.add(new NI(4));
+
+        NestedIterator i = new NestedIterator(nestedList);
+        System.out.print("Flattened list: ");
+        while (i.hasNext()) {
+            System.out.print(i.next() + " ");
+        }
+    }
+} 
+
+```
+
+## Output:
+
+<img width="594" height="90" alt="514429842-2ed02c84-5ea3-4a30-bd22-198ca361f5b2" src="https://github.com/user-attachments/assets/d1664638-b3c3-4f2a-99dd-eef7663175c4" />
+
+
+
+## Result:
+The NestedIterator class successfully flattens a nested list of integers into a single list and provides sequential access using standard iterator methods.
